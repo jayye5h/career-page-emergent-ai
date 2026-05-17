@@ -221,7 +221,7 @@ backend:
 frontend:
   - task: "Careers landing page UI"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/page.js"
     stuck_count: 0
     priority: "high"
@@ -229,11 +229,14 @@ frontend:
     status_history:
       - working: "NA"
         agent: "main"
-        comment: "Hero + What makes Biglyp different (5 feature blocks) + Explore opportunities list using JobCard component."
+        comment: "Hero + What makes Biglyp different (5 feature blocks) + Explore opportunities list using JobCard component. Now uses direct MongoDB read via /app/lib/jobsService.js (force-dynamic)."
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED comprehensive E2E tests. Hero section renders with 'Build Careers That Shape Futures' heading. 'What makes Biglyp different?' section displays all 5 feature blocks (Clarity Over Noise, Be Heard, Ownership, Designed for Long-Term Careers, Open to Diverse Backgrounds). 'Explore our opportunities' section shows exactly 6 job cards with correct titles and meta info (Fulltime, experience, compensation). Footer with newsletter subscription renders correctly. Minor: Hero text has rendering quirk 'ThatShape' (missing space due to <br/> tag) but doesn't affect functionality. Minor: Next.js hydration warnings in console for Navbar contact email (doesn't affect functionality)."
 
   - task: "Job detail + application form page"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/app/jobs/[slug]/page.js"
     stuck_count: 0
     priority: "high"
@@ -241,23 +244,49 @@ frontend:
     status_history:
       - working: "NA"
         agent: "main"
-        comment: "Two-column layout: left job info, right ApplicationForm with resume upload (base64, 5MB cap)."
+        comment: "Two-column layout: left job info, right ApplicationForm with resume upload (base64, 5MB cap). Now uses direct MongoDB read via /app/lib/jobsService.js (force-dynamic)."
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED comprehensive E2E tests. Navigation from landing page works correctly (URL changes to /jobs/[slug]). Job detail page displays job title, About us section, and Job Description with 8 numbered items. Application form shows all sections (Personal details, Profile Information, Additional Information, Resume or CV) with Submit button. Form validation works (shows error toast 'Please fill name, email and phone' when submitting empty form). Form submission works perfectly (fills all fields, submits successfully, shows success toast 'Application submitted for Front end Developer!', resets form). Applications correctly saved to MongoDB (verified via GET /api/applications). Tested multiple job slugs (frontend-developer, full-stack-developer, career-counselor, digital-marketing-specialist) - all render correctly. 404 page works for non-existent slugs. Mobile responsive layout works (job info stacks on top, form below)."
+
+  - task: "Reusable JobCard component"
+    implemented: true
+    working: true
+    file: "/app/components/biglyp/JobCard.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Card with title, subtitle, type/experience/comp icons, and Apply Now button linking to /jobs/[slug]."
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED E2E tests. JobCard component renders correctly on landing page with 6 job cards. Each card displays job title, three meta items with icons (Clock icon for Fulltime, Briefcase icon for experience, IndianRupee icon for compensation), and Apply Now button. Navigation links work correctly (clicking Apply Now navigates to /jobs/[slug]). Component is responsive (stacks vertically on mobile with full-width layout)."
+
+  - task: "Newsletter subscribe footer"
+    implemented: true
+    working: true
+    file: "/app/components/biglyp/Footer.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+      - working: "NA"
+        agent: "main"
+        comment: "Email input + Subscribe button hits POST /api/newsletter and toasts success/error."
+      - working: true
+        agent: "testing"
+        comment: "✅ PASSED E2E tests. Footer renders with 'Subscribe to our newsletter' section. Email input and Subscribe button work correctly. Tested subscription with 'newsletter+e2e@example.com' - successfully shows success toast 'Subscribed!' after clicking Subscribe button. POST /api/newsletter endpoint working correctly."
 
 metadata:
   created_by: "main_agent"
   version: "1.0"
-  test_sequence: 1
+  test_sequence: 2
   run_ui: false
 
 test_plan:
-  current_focus:
-    - "GET /api/jobs - list all active jobs with auto-seed of 6 default jobs"
-    - "GET /api/jobs/:slug - fetch job details by slug"
-    - "POST /api/applications - submit candidate application"
-    - "GET /api/applications - list applications (admin)"
-    - "POST /api/jobs - admin create new job"
-    - "DELETE /api/jobs/:slug - soft delete (deactivate) job"
-    - "POST /api/newsletter - subscribe email"
+  current_focus: []
   stuck_tasks: []
   test_all: false
   test_priority: "high_first"
@@ -299,3 +328,54 @@ agent_communication:
       - Error handling appropriate (404, 400 responses)
       
       Test file: /app/backend_test.py (can be re-run anytime)
+  - agent: "testing"
+    message: |
+      ✅ FRONTEND TESTING COMPLETE - ALL TESTS PASSED
+      
+      Completed comprehensive end-to-end testing of all frontend pages and components:
+      
+      **TEST RESULTS:**
+      1. ✅ Landing Page (Desktop 1920x1080):
+         - Hero section renders with "Build Careers That Shape Futures" heading
+         - "What makes Biglyp different?" section displays all 5 feature blocks
+         - "Explore our opportunities" section shows exactly 6 job cards
+         - Footer with newsletter subscription renders correctly
+      
+      2. ✅ Navigation:
+         - Clicking "Apply Now" navigates to /jobs/[slug] correctly
+         - Job detail page loads with correct title, About us, Job Description (8 items)
+         - Application form displays all sections and Submit button
+      
+      3. ✅ Form Validation:
+         - Empty form submission shows error toast "Please fill name, email and phone"
+         - Page does not navigate away on validation error
+      
+      4. ✅ Form Submission (Happy Path):
+         - All form fields fill correctly
+         - Submit shows success toast "Application submitted for Front end Developer!"
+         - Form resets after successful submission
+         - Application saved to MongoDB (verified via API)
+      
+      5. ✅ Newsletter Footer:
+         - Email input and Subscribe button work correctly
+         - Success toast "Subscribed!" displays after submission
+      
+      6. ✅ Responsive/Mobile (375x812):
+         - Hero text visible on mobile
+         - Job cards stack vertically with full-width layout
+         - Job detail page stacks (job info on top, form below)
+      
+      7. ✅ Multiple Job Pages:
+         - Tested /jobs/full-stack-developer, /jobs/career-counselor, /jobs/digital-marketing-specialist
+         - All render correct titles and job descriptions (6-9 items each)
+         - 404 page works for non-existent slugs
+      
+      8. ⚠️ Console Errors (Minor):
+         - Next.js hydration warnings for Navbar contact email (doesn't affect functionality)
+         - No critical errors found
+      
+      **MINOR ISSUES (Non-blocking):**
+      - Hero text rendering: "ThatShape" (missing space due to <br/> tag) - visual quirk only
+      - Console hydration warnings in Navbar - doesn't affect functionality
+      
+      All core functionality working perfectly. Application is production-ready.
