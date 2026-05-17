@@ -1,19 +1,15 @@
-import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import Navbar from '@/components/biglyp/Navbar'
 import Footer from '@/components/biglyp/Footer'
 import ApplicationForm from './ApplicationForm'
 import { Clock, Briefcase, IndianRupee } from 'lucide-react'
+import { getJobBySlug } from '@/lib/jobsService'
+
+export const dynamic = 'force-dynamic'
 
 async function getJob(slug) {
   try {
-    const h = headers()
-    const host = h.get('host')
-    const proto = h.get('x-forwarded-proto') || 'https'
-    const res = await fetch(`${proto}://${host}/api/jobs/${slug}`, { cache: 'no-store' })
-    if (!res.ok) return null
-    const data = await res.json()
-    return data.job
+    return await getJobBySlug(slug)
   } catch { return null }
 }
 

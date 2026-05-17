@@ -1,19 +1,13 @@
-import { headers } from 'next/headers'
-import Image from 'next/image'
 import Navbar from '@/components/biglyp/Navbar'
 import Footer from '@/components/biglyp/Footer'
 import JobCard from '@/components/biglyp/JobCard'
+import { listJobs } from '@/lib/jobsService'
+
+export const dynamic = 'force-dynamic'
 
 async function getJobs() {
   try {
-    const h = headers()
-    const host = h.get('host')
-    const proto = h.get('x-forwarded-proto') || 'https'
-    const base = `${proto}://${host}`
-    const res = await fetch(`${base}/api/jobs`, { cache: 'no-store' })
-    if (!res.ok) return []
-    const data = await res.json()
-    return data.jobs || []
+    return await listJobs()
   } catch (e) {
     console.error('getJobs failed', e)
     return []
