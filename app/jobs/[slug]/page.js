@@ -42,9 +42,9 @@ export default async function JobDetailPage({ params }) {
                 )}
               </h1>
               <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600">
-                <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-indigo-600" /> {job.type}</span>
-                <span className="inline-flex items-center gap-1.5"><Briefcase className="h-4 w-4 text-indigo-600" /> {job.experience}</span>
-                <span className="inline-flex items-center gap-1.5"><IndianRupee className="h-4 w-4 text-indigo-600" /> {job.compensation}</span>
+                <span className="inline-flex items-center gap-1.5"><Clock className="h-4 w-4 text-indigo-600" /><span>{job.type}</span></span>
+                <span className="inline-flex items-center gap-1.5"><Briefcase className="h-4 w-4 text-indigo-600" /><span>{job.experience}</span></span>
+                <span className="inline-flex items-center gap-1.5"><IndianRupee className="h-4 w-4 text-indigo-600" /><span>{job.compensation}</span></span>
               </div>
 
               <div className="mt-8">

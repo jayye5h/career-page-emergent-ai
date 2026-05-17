@@ -10,8 +10,8 @@ export default function Navbar() {
       <div className="bg-[#1e1b4b] text-white text-xs sm:text-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-y-2">
           <div className="flex items-center gap-4 sm:gap-6">
-            <span className="inline-flex items-center gap-2"><Phone className="h-3.5 w-3.5" /> +91 9900909999</span>
-            <span className="inline-flex items-center gap-2"><Mail className="h-3.5 w-3.5" /> contact@biglyp.com</span>
+            <span className="inline-flex items-center gap-2"><Phone className="h-3.5 w-3.5" /><span>+91 9900909999</span></span>
+            <span className="inline-flex items-center gap-2"><Mail className="h-3.5 w-3.5" /><span suppressHydrationWarning>contact@biglyp.com</span></span>
           </div>
           <nav className="flex items-center gap-4 sm:gap-6 text-[11px] sm:text-xs">
             <Link href="#" className="hover:text-white/80">About Us</Link>

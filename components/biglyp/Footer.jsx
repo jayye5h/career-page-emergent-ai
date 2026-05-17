@@ -74,7 +74,7 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Contact us</h4>
             <ul className="space-y-3 text-sm text-white/70">
-              <li className="flex items-start gap-2"><Mail className="h-4 w-4 mt-0.5" /><span>Email<br /><span className="text-white">contact@biglyp.com</span></span></li>
+              <li className="flex items-start gap-2"><Mail className="h-4 w-4 mt-0.5" /><span>Email<br /><span className="text-white" suppressHydrationWarning>contact@biglyp.com</span></span></li>
               <li className="flex items-start gap-2"><Phone className="h-4 w-4 mt-0.5" /><span>Phone<br /><span className="text-white">+91 6300712246</span></span></li>
             </ul>
           </div>
